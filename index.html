@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeFix AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/mood.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <link rel="stylesheet" href="css/goal.css" />
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 20%, rgb(1, 7, 3), #074724);
+            color: white;
+            display: flex;
+            min-height: 100vh;
+            overflow: auto;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .sidebar {
+            width: 230px;
+            padding: 20px;
+            margin: 15px;
+            transition: left 0.3s ease;
+        }
+
+
+        .sidebar h2 {
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ff9d, #5affd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .main {
+            flex: 1;
+            width: calc(100% - 10px);
+            min-height: 90vh;
+            overflow: auto;
+        }
+
+        .page {
+            display: none;
+            min-height: auto;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .card {
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .menu-btn {
+            display: none;
+            position: fixed;
+            top: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -250px;
+                height: 100%;
+                z-index: 999;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .sidebar.active+.menu-btn {
+                display: none;
+            }
+
+            /* .main {
+                padding: 30px;
+                flex: 1;
+                width: calc(100% - 10px);
+                min-height: 90vh;
+                overflow: auto;
+            } */
+
+            .main {
+                flex: 1;
+                margin: 15px 15px 15px 0;
+                padding: 25px;
+
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(15px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 15px;
+
+                min-height: calc(100vh - 30px);
+                overflow-y: auto;
+
+            }
+        }
+
+        .close-btn {
+            display: none;
+            font-size: 20px;
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .close-btn {
+                display: block;
+            }
+
+            .lf-main {
+                width: calc(100% - 10px);
+                min-height: 100vh;
+                overflow: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar glass" id="sidebar">
+        <div class="close-btn" onclick="closeMenu()"><i class="fas fa-times"></i></div>
+        <h2>⚡LifeFix AI</h2>
+        <!-- <a onclick="showPage('dashboard')"><i class="fas fa-home"></i> Dashboard</a> -->
+        <a onclick="showPage('chat')"><i class="fas fa-comment"></i> Chat AI</a>
+        <a onclick="showPage('goals')"><i class="fas fa-bullseye"></i> Goals AI</a>
+        <a onclick="showPage('mood')"><i class="fas fa-smile"></i> Mood AI</a>
+        <!-- <a onclick="showPage('tasks')"><i class="fas fa-list"></i> Task AI</a>
+        <a onclick="showPage('memory')"><i class="fas fa-list"></i> Memory AI</a> -->
+
+
+    </div>
+
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="main">
+
+        <!-- Dashboard Section
+        <div id="dashboard" class="page active">
+            <div  class="card glass">
+                <div class="lf_main">
+                    
+                    <div class="lfx_topbar">
+                        <input type="text" placeholder="Search Anything....">
+                        <div class="lf_profile">
+                            <img src="https://i.pravatar.cc/50" alt="User images">
+                        </div>
+                        <h4>Anjani Datir</h4>
+                        <span>Pro</span>
+                    </div>
+                </div>
+
+                <div class="lf_welcome">
+                    <h1>Good Morning, Anjani</h1>
+                    <p>Let's make today productive</p>
+                </div>
+
+                <div class="lf_status">
+                    <div class="lf_card">
+                        <h4>Productivity</h4>
+                        <h2>87%</h2>
+                    </div>
+
+                    <div class="lf_card">
+                        <h4>Tasks</h4>
+                        <h2>12/18</h2>
+                    </div>
+
+                    <div class="lf_card">
+                        <h4>streak</h4>
+                        <h2>7 days</h2>
+                    </div>
+
+                    <div class="lf_card lf_purple">
+                        <h4>AI</h4>
+                        <h2>24</h2>
+                    </div>
+                </div>
+
+               <div class="lf_middle">
+                <div class="lf_box">
+                    <h2>AI Assiatant</h2>
+                    <div class="lf_chat_input">
+                        <input text="Text">
+                        <button>Send</button>
+                    </div>
+
+                    <div class="lf_tags">
+                        <span>Plan</span>
+                        <span>Career</span>
+                        <span>Health</span>
+                    </div>
+                </div>
+
+                <div class="lf_box lf_plan">
+                    <h3>Today's plan</h3>
+                    <ul>
+                        <li>Meeting</li>
+                        <li>Study</li>
+                        <li>Workout</li>
+                    </ul>
+                </div>
+               </div> 
+
+               <div class="lf_goals">
+                <div class="lf_box">
+                    <p>AI learning</p>
+                    <div class="lf_bar">
+                        <span style="width: 70%;"></span>
+                    </div>
+                </div>
+
+                <div class="lf_box">
+                    <p>Startup</p>
+                    <div class="lf_bar">
+                        <span style="width: 70%;"></span>
+                    </div>
+                </div>
+
+                <div class="lf_box">
+                    <p>Fitness</p>
+                    <div class="lf_bar">
+                        <span style="width: 70%;"></span>
+                    </div>
+                </div>
+
+                <div class="lf_box">
+                    <p>Reading</p>
+                    <div class="lf_bar">
+                        <span style="width: 70%;"></span>
+                    </div>
+                </div>
+               </div>
+
+               <div class="lf_bottom">
+                <div class="lf_box">
+                    <h3>Analytics</h3>
+                    <div class="lf_graph">
+                        <div class="lf_line"></div>
+
+                    </div>
+                </div>
+
+                <div class="lf_box">
+                    <h3>Mood</h3>
+                    <div class="lf_emoji">
+                        <span>1</span>
+                        <span>2</span>
+                        <span class="lf_active">3</span>
+                        <span>4</span>
+                        <span>5</span>
+
+                    </div>
+                </div>
+               </div>
+
+            </div>
+        </div> -->
+
+        <!-- Chat Section -->
+        <div id="chat" class="page">
+
+            <div class="card glass">
+
+                <div class="lfx-app">
+
+                    <!-- LEFT PANEL -->
+                    <aside class="lfx-sidebar">
+
+                        <div class="lfx-brand">
+                            <h2>Talk with AI</h2>
+                        </div>
+
+                        <button class="lfx-new-chat-btn" onclick="lfx_newChat()">
+                            + New Chat
+                        </button>
+
+                        <div class="lfx-chat-title">
+                            Recent Chats
+                        </div>
+
+                        <div id="lfx-chatHistory" class="lfx-chat-history">
+                            <!-- Chats will come here -->
+                        </div>
+
+                        <div class="lfx-memory-box">
+                            <h4>Smart Memory</h4>
+                            <p id="lfx-memoryPreview">
+                                No memories yet
+                            </p>
+                        </div>
+
+                    </aside>
+
+
+                    <!-- RIGHT PANEL -->
+                    <main class="lfx-main">
+
+                        <!-- Top Bar -->
+                        <header class="lfx-topbar">
+
+                            <div class="lfx-status-dot"></div>
+
+                            <span>AI Online</span>
+
+                        </header>
+
+
+                        <!-- Chat Messages -->
+                        <section id="lfx-chatBox" class="lfx-chat-box">
+
+                            <div class="lfx-message ai">
+                                <div class="lfx-bubble">
+                                    <strong>Hello User👋</strong><br><br>
+                                    I'm your premium AI assistant.
+                                    How can I help you today?
+                                </div>
+                            </div>
+
+                        </section>
+
+
+                        <!-- Input -->
+                        <footer class="lfx-input-bar">
+
+                            <textarea id="lfx-msgInput" placeholder="Message LifeFix AI..." rows="1"></textarea>
+
+                            <button onclick="lfx_sendMsg()">Send</button>
+
+                        </footer>
+
+                    </main>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Mood AI Section  -->
+        <div id="mood" class="page">
+            <div class="card-glass">
+                <div class="container-mood-topbar">
+                    <h1>How are you feeling</h1>
+                    <p style="margin-bottom: 18px;">
+                        AI detect your mood with your words
+                    </p>
+                    <div class="mood-card">
+                        <textarea id="moodInput"
+                            placeholder="I am feeling anxious, stressed, and a bit sad...."></textarea>
+
+                        <p class="suggest-title">Quick Mood Suggestions</p>
+
+                        <div class="mood-suggest-wrap">
+
+                            <button class="mood-chip" onclick="SetMoodText('Happy')">😃Happy</button>
+                            <button class="mood-chip" onclick="SetMoodText('Sad')">🥺Sad</button>
+                            <button class="mood-chip" onclick="SetMoodText('Anxious')">😨Anxious</button>
+                            <button class="mood-chip" onclick="SetMoodText('Stressed')">😵Stressed</button>
+                            <button class="mood-chip" onclick="SetMoodText('Calm')">😌Calm</button>
+                            <button class="mood-chip" onclick="SetMoodText('Lonely')">😔Lonely</button>
+                            <button class="mood-chip" onclick="SetMoodText('Angry')">😡Angry</button>
+                            <button class="mood-chip" onclick="SetMoodText('Tired')">🥱Tired</button>
+                            <button class="mood-chip" onclick="SetMoodText('Confused')">😕Confused</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tabs">
+                    <button onclick="analyzeMood()">
+                        Analyze Mood <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="result" class="hidden">
+                <h2 id="title">Curated for your mood</h2>
+
+                <div class="categories">
+                    <button onclick="loadMovies()">Movies</button>
+                    <button onclick="loadVideos()">Videos</button>
+                    <button onclick="loadMusic()">Music</button>
+                    <button onclick="loadReels()">Reels</button>
+                    <button onclick="loadSongs()">Songs</button>
+                    <button onclick="loadMoodVideos()">Mood Videos</button>
+                    <button onclick="loadNews()">News</button>
+
+                </div>
+
+                <div class="grid" id="grid"></div>
+                <div class="modal" id="videoModel">
+                    <div class="modal-box">
+                        <button onclick="closeModel()">X</button>
+                        <br><br>
+                        <iframe id="videoFrame" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Goals AI Section  -->
+        <div id="goals" class="page">
+            <div class="card-glass">
+                <div class="lfxg-main">
+                    <h1 class="lfxg-title">🎯LifeFix AI Goals</h1>
+                    <div class="lfxg-xp">
+                        <h3>
+                            XP: <span id="lfxg-xp">0</span>
+                            | Level:
+                            <span id="lfxg-level">1</span>
+                        </h3>
+                    </div>
+
+                    <div class="lfxg-form">
+                        <input type="text" id="lfxg-name" placeholder="Goal Name " />
+                        <button class="lfxg-btn" onclick="lfxgSuggest()">AI Suggest</button>
+                    </div>
+
+                    <div class="lfxg-form">
+                        <input type="text" id="lfxg-mood" placeholder="Enter Mood" />
+                        <input type="date" id="lfxg-date" />
+                        <select name="" id="lfxg-cat">
+                            <option>Study</option>
+                            <option>Fitness</option>
+                            <option>Startup</option>
+                            <option>Personal</option>
+                        </select>
+                        <button class="lfxg-btn" onclick="lfxgAdd()">Add</button>
+                    </div>
+
+                    <div id="lfxg-list"></div>
+
+                    <div class="lfxg-chart">
+                        <canvas id="lfxg-chart"></canvas>
+                    </div>
+
+
+
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Memory
+        <div id="memory" class="page">
+
+            <div class="card glass">
+
+                
+
+            </div>
+
+        </div> -->
+
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.remove('active');
+        }
+    </script>
+
+
+    <script>
+        window.onload = function () {
+            lfx_loadHistory();
+        };
+    </script>
+
+    <!-- window.addEventListener("load", () => {
+    lfx_loadHistory();
+    lfxgRender();
+}); -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <script src="js/mood.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/goal.js"></script>
+
+
+
+</body>
+
+</html>
