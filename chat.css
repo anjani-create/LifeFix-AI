@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: black;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.lfx-main{
+    border-radius:0 18px 18px 0;
+    overflow:hidden;
+    min-height: calc(100vh - 80px); 
+}
+
+.lfx-app {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.lfx-sidebar {
+    display: flex;
+    width: 280px;
+    /* background:#161b2e; */
+
+    background:#111827;
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255, 255, 255, .06);
+    padding: 20px;
+    flex-direction: column;
+    gap: 16px;
+    flex-shrink:0;
+
+    
+}
+
+.lfx-brand h2 {
+    font-size: 26px;
+    background: linear-gradient(90deg, #00ff9d, #5affd5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lfx-brand p {
+    color: #9ca3af;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.lfx-new-chat-btn {
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #000000;
+    background: linear-gradient(90deg, #00ff9d, #5affd5);
+    box-shadow: 0 10px 24px rgba(2, 37, 20, 0.28);
+}
+
+.lfx-input-bar button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(0,255,157,.25);
+}
+
+.lfx-chat-history {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+}
+
+.lfx-chat-history::-webkit-scrollbar{
+    width:6px;
+}
+
+.lfx-chat-history::-webkit-scrollbar-thumb{
+    background:#2d3748;
+    border-radius:20px;
+}
+
+.lfx-chat-box{
+    padding:30px;
+}
+
+.lfx-chat-title {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.lfx-chat-item {
+    background: rgba(255, 255, 255, .06);
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    transition:.25s;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.lfx-chat-item:hover{
+    background:#263046;
+}
+
+
+.lfx-chat-item span {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lfx-chat-item button {
+    border: none;
+    background: #00f2ff;
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.lfx-memory-box {
+    padding: 14px;
+    border-radius: 14px;
+    background:#1f2937;
+    border: 1px solid rgba(255, 255, 255, .05);
+}
+
+.lfx-memory-box h4 {
+    margin-bottom: 8px;
+}
+
+.lfx-memory-box p {
+    font-size: 13px;
+    color: mintcream;
+    line-height: 1.5;
+}
+
+/* Main */
+
+.lfx-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background:linear-gradient(180deg,#0f172a,#111827);
+}
+
+.lfx-topbar {
+    
+    height:64px;
+    display:flex;
+    align-items:center;
+    padding:0 22px;
+    background:#161b2e;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    box-shadow:none;
+}
+
+
+.lfx-chat-box{
+    flex:1;
+    overflow-y:auto;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.lfx-message {
+    display: flex;
+}
+
+.lfx-message.user {
+    justify-content: flex-end;
+}
+
+.lfx-bubble {
+    max-width: 760px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    word-wrap: break-word;
+}
+
+.lfx-message.ai .lfx-bubble{
+    background:#1f2937;
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:18px;
+    color:white;
+    line-height:1.6;
+}
+
+.lfx-message.user .lfx-bubble {
+    background: linear-gradient(90deg, #00ff9d, #5affd5);
+}
+
+/* INPUT */
+
+.lfx-input-bar{
+    display:flex;
+    gap:12px;
+    padding:20px;
+    border-top:1px solid rgba(255,255,255,.05);
+    background:#161b2e;
+}
+
+
+.lfx-input-bar textarea{
+    flex:1;
+    resize:none;
+    background:#1f2937;
+    border:none;
+    outline:none;
+    color:white;
+    padding:14px;
+    border-radius:14px;
+    min-height:52px;
+}
+
+.lfx-input-bar textarea:focus{
+    border:1px solid #00ff9d;
+    box-shadow:0 0 12px rgba(0,255,157,.2);
+}
+
+.lfx-input-bar button{
+    width:90px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#00ff9d,#5affd5);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+@media(max-width:900px) {
+    .lfx-sidebar {
+        padding: 14px;
+    }
+
+    .lfx-brand p,
+    .lfx-section-title,
+    .lfx-memory-box p,
+    .lfx-memory-box h4 {
+        display: none;
+    }
+
+    .lfx-brand h2 {
+        font-size: 12px;
+    }
+
+    .lfx-new-chat-btn {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .lfx-chat-item {
+        justify-self: center;
+        padding: 10px;
+    }
+
+    .lfx-chat-item button {
+        padding: 4px 6px;
+    }
+
+    .lfx-chat-box {
+        padding: 16px;
+    }
+
+    .lfx-bubble {
+        max-width: 100%;
+    }
+
+}
+
+@media(max-width:640px) {
+    .lfx-sidebar {
+        display: none;
+    }
+
+    .lfx-topbar {
+        height: 56px;
+        padding: 0 14px;
+    }
+
+    .lfx-input-bar {
+        padding: 12px;
+    }
+
+    .lfx-input-bar button {
+        padding: 0 16px;
+    }
+}
+
+
+.lfx-status-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#00ff9d;
+    box-shadow:0 0 10px #00ff9d;
+}
