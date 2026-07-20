@@ -1,0 +1,162 @@
+.lfxg-title{
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.lfxg-xp{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.lfxg-form{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.lfxg-main{
+    max-width:1000px;
+    margin:auto;
+    padding:25px;
+}
+
+.lfxg-form input,
+.lfxg-form select{
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #1f2937;
+    color: white;
+    flex:1;
+    min-width:170px;
+}
+
+/* .lfxg-btn{
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg , #016740 , #03e8af);
+    color: white;
+    cursor: pointer;
+} */
+
+.lfxg-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#016740,#03e8af);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.lfxg-card{
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    background: rgba(255,255,255,0.05);
+}
+
+.lfxg-progress{
+    height: 8px;
+    background:#1f2937;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.lfxg-fill{
+    height: 10px;
+    background: linear-gradient(45deg , #016740 , #03e8af);
+    border-radius: 10px;
+}
+
+.lfxg-action{
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* .lfxg-complete{
+    background: #0366e8;
+}
+
+.lfxg-delete{
+    background: #e81603;
+} */
+
+.lfxg-complete,
+.lfxg-delete{
+
+    border:none;
+    color:white;
+    padding:8px 16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.lfxg-complete{
+
+    background:#0366e8;
+}
+
+.lfxg-delete{
+
+    background:#e81603;
+}
+
+.lfxg-chart{
+    background:rgba(255,255,255,.05);
+    border-radius:15px;
+    padding:20px;
+    margin-top:20px;
+    height:350px;
+}
+
+#lfxg-chart{
+    width:100% !important;
+    height:100% !important;
+}
+
+.lfxg-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.lfxg-card{
+
+    transition:.3s;
+
+}
+
+.lfxg-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.lfxg-progress{
+
+    overflow:hidden;
+}
+
+.lfxg-fill{
+
+    transition:width .4s ease;
+}
+
+.card-glass{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:20px;
+}
